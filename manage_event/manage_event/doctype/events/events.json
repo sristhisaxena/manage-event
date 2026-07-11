@@ -1,6 +1,8 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
+ "allow_guest_to_view": 1,
+ "allow_import": 1,
  "allow_rename": 1,
  "creation": "2026-07-01 13:10:53.236888",
  "doctype": "DocType",
@@ -17,7 +19,10 @@
   "status",
   "description",
   "registration_count",
-  "available_seats"
+  "available_seats",
+  "route",
+  "published",
+  "title"
  ],
  "fields": [
   {
@@ -86,12 +91,29 @@
    "fieldname": "available_seats",
    "fieldtype": "Int",
    "label": "Available seats"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route"
+  },
+  {
+   "default": "0",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Published"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
- "index_web_pages_for_search": 1,
+ "is_published_field": "published",
  "links": [],
- "modified": "2026-07-01 22:17:18.493710",
+ "modified": "2026-07-08 20:53:32.380522",
  "modified_by": "Administrator",
  "module": "manage_event",
  "name": "Events",
@@ -102,6 +124,7 @@
    "delete": 1,
    "email": 1,
    "export": 1,
+   "import": 1,
    "print": 1,
    "read": 1,
    "report": 1,
@@ -110,9 +133,11 @@
    "write": 1
   }
  ],
+ "route": "route",
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "website_search_field": "event_name"
 }

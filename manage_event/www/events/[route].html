@@ -1,0 +1,62 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container mt-5">
+
+    <h1>{{ event.event_name }}</h1>
+
+    <hr>
+
+    <p>
+        <strong>Venue:</strong>
+        {{ event.venue }}
+    </p>
+
+    <p>
+        <strong>Organizer:</strong>
+        {{ event.organizer }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ event.category }}
+    </p>
+
+    <p>
+        <strong>Starts:</strong>
+        {{ event.start_date }}
+    </p>
+
+    <p>
+        <strong>Ends:</strong>
+        {{ event.end_date }}
+    </p>
+
+    <p>
+        <strong>Price:</strong>
+        ₹{{ event.ticket_price }}
+    </p>
+
+    <p>
+        <strong>Seats Available:</strong>
+        {{ event.available_seats }}
+    </p>
+
+    <hr>
+
+    <div>
+
+        {{ event.description }}
+
+    </div>
+
+    <br>
+
+    <a href="/events" class="btn btn-secondary">
+        ← Back to Events
+    </a>
+
+</div>
+
+{% endblock %}

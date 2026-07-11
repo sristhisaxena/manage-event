@@ -21,10 +21,13 @@ class Events(Document):
 		event_name: DF.Data
 		maximum_capacity: DF.Int
 		organizer: DF.Link | None
+		published: DF.Check
 		registration_count: DF.Int
+		route: DF.Data | None
 		start_date: DF.Datetime | None
 		status: DF.Literal["Working", "Open", "Closed", "Completed", "Cancelled"]
 		ticket_price: DF.Currency
+		title: DF.Data
 		venue: DF.Link | None
 	# end: auto-generated types
 

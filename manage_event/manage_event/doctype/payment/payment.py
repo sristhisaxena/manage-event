@@ -11,7 +11,7 @@ class Payment(Document):
 	# This code is auto-generated. Do not modify anything in this block.
 
 	from typing import TYPE_CHECKING
-
+	
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
@@ -26,6 +26,8 @@ class Payment(Document):
 	_DOCTYPE_NAME = "Payment"
 
 	# ------------------------------------------------------------------
+	# Validate
+	# ------------------------------------------------------------------
 
 	def validate(self):
 		self.validate_registration()
@@ -34,12 +36,20 @@ class Payment(Document):
 		self.validate_duplicate_payment()
 
 	# ------------------------------------------------------------------
+	# On Submit
+	# ------------------------------------------------------------------
 
 	def on_submit(self):
 		if self.status == "Paid":
 			self.update_registration_status()
+			
+
+	# ------------------------------------------------------------------
+	# On Update
+	# ------------------------------------------------------------------
 
 	def on_update(self):
+		# self.on_submit_send_mail()
 		if self.status == "Paid":
 			self.update_registration_status()
 
@@ -73,11 +83,10 @@ class Payment(Document):
 
 	def validate_ticket_price(self):
 
-		# Registration -> Events
 		event = frappe.db.get_value(
 			"Registration",
 			self.registration,
-			"events"          # <-- use your Registration field name
+			"events"
 		)
 
 		if not event:
@@ -129,10 +138,32 @@ class Payment(Document):
 		if not self.registration:
 			return
 
-		# Use the actual field name in Registration
 		frappe.db.set_value(
 			"Registration",
 			self.registration,
-			"payments_status",   # <-- matches your Registration DocType
+			"payments_status",
 			"Paid"
+		)
+
+	# ------------------------------------------------------------------
+	# Send Payment Confirmation Email
+	# ------------------------------------------------------------------
+
+	def on_submit_send_mail(self):
+		frappe.msgprint("on_submit_send_mail() called")			
+		registration = frappe.get_doc("Registration", self.registration)
+		attendee = frappe.get_doc("Attendee", registration.attendee)
+
+		if not attendee.email:
+			frappe.msgprint(_("Attendee email is not available."))
+			return
+
+		frappe.sendmail(
+			recipients=[attendee.email],
+			template="Payment",
+			args={
+				"doc": self,
+				"registration": registration,
+				"attendee": attendee,
+			},
 		)

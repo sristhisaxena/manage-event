@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, nowdate
+from frappe.automation.doctype.assignment_rule.assignment_rule import apply
 
 
 class Registration(Document):
@@ -17,7 +18,7 @@ class Registration(Document):
 		from frappe.types import DF
 
 		attendee: DF.Link | None
-		events: DF.Link |None
+		events: DF.Link | None
 		payments_status: DF.Literal["Pending", "Paid", "Refunded"]
 		registration_date: DF.Date | None
 		status: DF.Literal["Pending", "Confirmed", "Cancelled"]
@@ -47,6 +48,10 @@ class Registration(Document):
 	def after_insert(self):
 		self.update_event_statistics()
 		self.send_confirmation_email()
+
+		# Automatically apply Assignment Rule
+		if self.status == "Pending":
+			apply(self)
 
 	def on_update(self):
 		self.update_event_statistics()
@@ -213,7 +218,6 @@ class Registration(Document):
 		attendee = frappe.get_doc("Attendee", self.attendee)
 		event = frappe.get_doc("Events", self.events)
 
-		# Skip if attendee has no email
 		if not attendee.email:
 			return
 
@@ -227,31 +231,6 @@ class Registration(Document):
 		<p>Dear <b>{full_name}</b>,</p>
 
 		<p>Your registration has been successfully confirmed.</p>
-
-		<table border="1" cellpadding="6" cellspacing="0">
-			<tr>
-				<th align="left">Event</th>
-				<td>{event.event_name}</td>
-			</tr>
-			<tr>
-				<th align="left">Start Date</th>
-				<td>{event.start_date}</td>
-			</tr>
-			<tr>
-				<th align="left">End Date</th>
-				<td>{event.end_date}</td>
-			</tr>
-			<tr>
-				<th align="left">Venue</th>
-				<td>{event.venue}</td>
-			</tr>
-			<tr>
-				<th align="left">Registration Date</th>
-				<td>{self.registration_date}</td>
-			</tr>
-		</table>
-
-		<br>
 
 		<p>Thank you for registering.</p>
 
