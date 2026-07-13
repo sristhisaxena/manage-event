@@ -1,0 +1,33 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<h2 class="mb-4">Registrations</h2>
+<button><a href="/registration-form"/> New registration </button>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Registration ID</th>
+            <th>Attendee</th>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Payment</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for reg in registrations %}
+        <tr>
+            <td>{{ reg.name }}</td>
+            <td>{{ reg.attendee }}</td>
+            <td>{{ reg.events }}</td>
+            <td>{{ reg.registration_date }}</td>
+            <td>{{ reg.status }}</td>
+            <td>{{ reg.payments_status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
